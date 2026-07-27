@@ -18,13 +18,18 @@ class Order extends Model
         'payment_status',
         'delivery_fee',
         'total_amount',
+        'pickup_date',
+        'delivery_date',
+        'delivery_address',
         'notes'
     ];
 
     protected $casts = [
         'delivery_fee' => 'float',
         'total_amount' => 'float',
-        'status' => OrderStatus::class, // Auto-casts to Enum
+        'pickup_date' => 'date',
+        'delivery_date' => 'date',
+        'status' => OrderStatus::class,
     ];
 
     public function customer()
