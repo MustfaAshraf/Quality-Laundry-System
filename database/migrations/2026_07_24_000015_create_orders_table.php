@@ -23,6 +23,10 @@ return new class extends Migration
             $table->decimal('delivery_fee', 8, 2)->default(0);
             $table->decimal('total_amount', 8, 2)->default(0);
 
+            $table->date('pickup_date')->nullable();
+            $table->date('delivery_date')->nullable();
+            $table->text('delivery_address')->nullable(); // snapshot at order time
+
             $table->text('notes')->nullable();
             $table->timestamps();
         });

@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('services', function (Blueprint $table) {
             $table->id();
             $table->foreignId('garment_id')->constrained('garments')->onDelete('cascade');
-            $table->string('name'); // e.g., "Pressing • Normal" or "Dry Cleaning • Urgent"
+            $table->string('name');
             $table->decimal('price', 8, 2);
+            $table->unsignedInteger('estimated_hours')->nullable(); // e.g. 48, 72
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
