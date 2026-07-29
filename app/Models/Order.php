@@ -34,6 +34,8 @@ class Order extends Model
 
     public function customer()
     {
+        // Nullable: if a customer account is permanently deleted, past orders
+        // are preserved for business/financial records, just detached from the user.
         return $this->belongsTo(User::class, 'customer_id');
     }
 

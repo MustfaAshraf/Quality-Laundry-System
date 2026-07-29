@@ -20,6 +20,7 @@ class AuthService
             'password' => $data['password'],
             'address'  => $data['address'] ?? null,
             'role'     => $data['role'], // now comes from the request, already validated
+            'is_active' => true, // explicit, not left to DB default
         ]);
 
         // Drivers start offline until they explicitly toggle themselves available
