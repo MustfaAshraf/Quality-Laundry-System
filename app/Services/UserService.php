@@ -17,7 +17,7 @@ class UserService
             $query->where('role', $role);
         }
 
-        return $query->latest()->paginate(15);
+        return $query->latest()->paginate(config('pagination.default_size'));
     }
 
     public function create(array $data): User
