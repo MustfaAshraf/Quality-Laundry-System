@@ -50,11 +50,17 @@ class UserController extends Controller
         return $this->jsendSuccess(new UserResource($user));
     }
 
-    public function destroy(User $user)
+    public function suspend(User $user)
     {
         $this->userService->suspend($user);
 
         return $this->jsendSuccess(['message' => 'User suspended successfully.']);
+    }
+
+    public function activate(User $user)
+    {
+        $this->userService->activate($user);
+        return $this->jsendSuccess(['message' => 'User activated successfully.']);
     }
 
     public function forceDelete(User $user)

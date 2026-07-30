@@ -44,6 +44,11 @@ class UserService
         $user->update(['is_active' => false]);
     }
 
+    public function activate(User $user): void
+    {
+        $user->update(['is_active' => true]);
+    }
+
     public function delete(User $user): void
     {
         $user->delete();
