@@ -5,9 +5,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\Driver\DriverController;
+use App\Http\Controllers\Api\PackageController as PublicPackageController;
+use App\Http\Controllers\Api\Admin\PackageController;
+
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+Route::get('/packages', [PublicPackageController::class, 'index']);
 
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -19,8 +24,17 @@ Route::middleware(['auth:sanctum', 'active', 'role:admin'])->prefix('admin')->gr
     Route::post('/users', [UserController::class, 'store']);
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::put('/users/{user}', [UserController::class, 'update']);
-    Route::delete('/users/{user}', [UserController::class, 'destroy']); // suspends, doesn't hard-delete
+    Route::put('/users/{user}/suspend', [UserController::class, 'suspend']); // suspends, doesn't hard-delete
+    Route::put('/users/{user}/activate', [UserController::class, 'activate']);
     Route::delete('/users/{user}/force', [UserController::class, 'forceDelete']); // permanent delete (dangerous)
+
+    Route::get('/packages', [PackageController::class, 'index']);
+    Route::post('/packages', [PackageController::class, 'store']);
+    Route::get('/packages/{package}', [PackageController::class, 'show']);
+    Route::put('/packages/{package}', [PackageController::class, 'update']);
+    Route::put('/packages/{package}/deactivate', [PackageController::class, 'deactivate']);
+    Route::put('/packages/{package}/activate', [PackageController::class, 'activate']);
+    Route::delete('/packages/{package}', [PackageController::class, 'destroy']);
 });
 
 
