@@ -7,12 +7,14 @@ use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\Driver\DriverController;
 use App\Http\Controllers\Api\PackageController as PublicPackageController;
 use App\Http\Controllers\Api\Admin\PackageController;
-
+use App\Http\Controllers\Api\SettingController as PublicSettingController;
+use App\Http\Controllers\Api\Admin\SettingController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/packages', [PublicPackageController::class, 'index']);
+Route::get('/settings', [PublicSettingController::class, 'index']);
 
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -36,6 +38,8 @@ Route::middleware(['auth:sanctum', 'active', 'role:admin'])->prefix('admin')->gr
     Route::put('/packages/{package}/deactivate', [PackageController::class, 'deactivate']);
     Route::put('/packages/{package}/activate', [PackageController::class, 'activate']);
     Route::delete('/packages/{package}', [PackageController::class, 'destroy']);
+
+    Route::put('/settings', [SettingController::class, 'update']);
 });
 
 
