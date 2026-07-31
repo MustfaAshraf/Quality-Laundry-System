@@ -24,6 +24,7 @@ Route::middleware(['auth:sanctum', 'active', 'role:admin'])->prefix('admin')->gr
     Route::post('/users', [UserController::class, 'store']);
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::put('/users/{user}', [UserController::class, 'update']);
+    Route::put('/users/{user}/assign-package', [UserController::class, 'assignPackage']);
     Route::put('/users/{user}/suspend', [UserController::class, 'suspend']); // suspends, doesn't hard-delete
     Route::put('/users/{user}/activate', [UserController::class, 'activate']);
     Route::delete('/users/{user}/force', [UserController::class, 'forceDelete']); // permanent delete (dangerous)
