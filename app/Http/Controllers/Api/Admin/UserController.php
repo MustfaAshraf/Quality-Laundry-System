@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Subscription\AssignPackageRequest;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\UserResource;
+use App\Models\Package;
 use App\Models\User;
 use App\Services\UserService;
 use App\Traits\ApiResponseTrait;
@@ -68,5 +70,14 @@ class UserController extends Controller
         $this->userService->delete($user);
 
         return $this->jsendSuccess(['message' => 'User permanently deleted.']);
+    }
+
+    public function assignPackage(AssignPackageRequest $request, User $user)
+    {
+        $package = Package::findOrFail($request->validated('package_id'));
+
+        $user = $this->userService->assignPackage($user, $package);
+
+        return $this->jsendSuccess(new UserResource($user));
     }
 }
